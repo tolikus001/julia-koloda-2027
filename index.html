@@ -6,6 +6,11 @@
 <meta name="claude:search" content="Новогодняя игра-предсказание с 21 сказочной метафорической картой. Участница трижды выбирает одну из трёх открытых карт: про прошедший год, подарок себе и год впереди, отвечает на вопросы и получает волшебное предсказание. Рисованные принцессы и феи на сливовом фоне с розовым акцентом. Гадание, МАК, новогоднее предсказание.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Вытяни три волшебные карты и узнай, что приготовил тебе 2027-й.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Новогодняя колода чудес">
+<meta property="og:description" content="Вытяни три волшебные карты и узнай, что приготовил тебе 2027-й.">
+<meta property="og:image" content="https://tolikus001.github.io/julia-koloda-2027/cards/preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600&family=Montserrat:wght@400;600;800&display=swap">
 <style>
 :root{color-scheme:dark;--bg:#32132a;--ink:#fff0f3;--soft:#ffc4d6;--hot:#f0437f;--hotter:#b81f57}
@@ -58,7 +63,7 @@ form .btn{padding:12px 20px;font-size:16px}
 .note{font-size:14px;color:#dcb3c6}
 .wait{font:400 clamp(26px,5vw,38px)/1.2 Lora,Georgia,serif;text-align:center}
 .spin{width:120px;margin:0 auto 20px;display:block;animation:sp 3s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
-@media(max-width:640px){.talk{grid-template-columns:minmax(0,1fr);justify-items:center;gap:20px}.talk .face{width:min(52vw,210px)}.talk .side{width:100%}.steps li{font-size:14px}main{align-items:start}}
+@media(max-width:640px){.talk{grid-template-columns:minmax(0,1fr);justify-items:center;gap:20px}.talk .face{width:min(66vw,270px)}.talk .side{width:100%}.steps li{font-size:14px}main{align-items:start}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .opts [aria-pressed=true]{background:var(--hot);border-color:#fff}
 .who{font-weight:800}.spell{background:var(--hotter);color:#fff;border-radius:18px;padding:18px 22px;text-align:center;font:500 clamp(23px,4.4vw,34px)/1.25 Lora,Georgia,serif;margin-top:6px}.spell span{display:block;font:600 14px/1.5 Montserrat,sans-serif;margin-bottom:4px}
@@ -70,6 +75,8 @@ dialog img{display:block;margin:0 auto 12px;max-width:100%;max-height:66svh;bord
 .btn:disabled{opacity:.45;cursor:default}.side .btn{justify-self:center}.talk h2,.talk h3,.talk h3+p,.scroll h2,.scroll h3,.who{text-align:center}
 html{overflow-x:clip}h1,h2,h3,.fate,.spell{overflow-wrap:break-word}dialog{width:min(92vw,430px);margin:auto}
 @media(max-width:380px){.scroll{padding:22px 18px}.scroll h2{font-size:25px}.trio figcaption,.pick b{font-size:12.5px;overflow-wrap:anywhere;hyphens:auto}.steps{gap:8px}.steps li{font-size:13px;gap:5px}}
+@media(max-width:480px){.trio figcaption,.pick b{font-size:12px;line-height:1.3;margin-inline:-5px;overflow-wrap:normal;hyphens:manual}}
+@media(max-width:340px){.trio figcaption,.pick b{font-size:10.5px}}
 </style>
 </head>
 <body>
@@ -78,7 +85,7 @@ html{overflow-x:clip}h1,h2,h3,.fate,.spell{overflow-wrap:break-word}dialog{width
 <button id="sound" type="button" aria-pressed="true">Звук включён</button>
 <main id="app" aria-live="polite"></main>
 <dialog id="card" aria-label="Открытка с предсказанием"><img id="cardimg" alt="Открытка с твоим титулом на 2027 год"><p>Задержи палец на картинке, чтобы сохранить её. На компьютере нажми правой кнопкой.</p><div class="row"><button class="btn" id="send" type="button" hidden>Отправить</button><button class="btn alt" id="close" type="button">Закрыть</button></div></dialog>
-<script src="cards.js"></script>
+<script src="cards.js?v=3"></script>
 <script>
 {
 const app = document.getElementById('app');
@@ -148,7 +155,7 @@ function fortune() {
     gift, wish,
     month: MONTHS[R(8, 12)], rite: RITES[R(9, RITES.length)]};
 }
-function plain(f) { return `${f.title}: ${f.rank}\n\n${f.c.fate}\n\n${f.wish}\n\nО любви. ${f.love}\n\nО деле. ${f.work}\n\nО счастье. ${f.joy}\n\nСуперсила. ${f.old}\n\nПодарок: ${f.b.q.toLowerCase()}. ${f.gift}\n\nВстреча года. ${f.meet}\n\nЧудо жди в ${f.month}. Примета: ${f.c.sign}.\n\nЗаклинание года: «${f.c.spell}»\n\n${f.rite}\n\n${f.edict}\n\nА если с чем-то не справишься, для тебя есть прекрасная компания:\n${FRIENDS.map(x => `${x.name} ${x.about}${x.url ? ': ' + x.url : ''}`).join('\n')}\n\nВытяни свою карту: https://${SITE}/`; }
+function plain(f) { return `${f.title}: ${f.rank}\n\n${f.c.fate}\n\n${f.wish}\n\nО любви. ${f.love}\n\nО деле. ${f.work}\n\nО счастье. ${f.joy}\n\nСуперсила. ${f.old}\n\nПодарок: ${f.b.q.toLowerCase()}. ${f.gift}\n\nВстреча года. ${f.meet}\n\nЧудо жди в ${f.month}. Примета: ${f.c.sign}.\n\nЗаклинание года: «${f.c.spell}»\n\n${f.rite}\n\n${f.edict}\n\nА если тебе нужны направление и поддержка, ты найдёшь их в прекрасной компании:\n${FRIENDS.map(x => `${x.name} ${x.about}${x.url ? ': ' + x.url : ''}`).join('\n')}\n\nВытяни свою карту: https://${SITE}/`; }
 
 // открытка 1080×1920: карта, титул, пожелание о счастье и заклинание
 async function postcard(f, btn) {
@@ -191,7 +198,7 @@ function draw() {
   clearTimeout(timer);
   const S = STEPS[s.step];
   if (s.at === 'start') {
-    app.innerHTML = `<section class="scene"><div class="fan" aria-hidden="true">${[2, 0, 10, 4].map((c, i) => `<span class="face" style="--r:${[-13, -4, 5, 14][i]}deg;--y:${[14, 0, 0, 16][i]}px">${cardArt(c)}</span>`).join('')}</div>
+    app.innerHTML = `<section class="scene"><div class="fan" aria-hidden="true">${[16, 3, 12, 20].map((c, i) => `<span class="face" style="--r:${[-13, -4, 5, 14][i]}deg;--y:${[14, 0, 0, 16][i]}px">${cardArt(c)}</span>`).join('')}</div>
       <h1>Новогодняя колода чудес</h1><p>В колоде 21 принцесса и волшебница. Выбери три, которые тебе откликнутся: одна расскажет о твоём прошедшем годе, вторая принесёт подарок, третья заглянет в ${YEAR}-й.</p>
       <form id="go" style="flex-direction:column;align-items:center;width:100%"><input id="name" maxlength="30" autocomplete="off" aria-label="Твоё имя" placeholder="Как тебя зовут?" value="${esc(s.name)}"><button class="btn">Перемешать колоду</button></form></section>`;
     document.getElementById('go').onsubmit = e => { e.preventDefault(); s.name = document.getElementById('name').value.trim(); chime([523, 659, 784]); deal(); };
@@ -237,7 +244,7 @@ function draw() {
       <h3>Чтобы сбылось</h3><p>${f.rite}</p>
       <div class="all"><p>${f.edict}</p></div>
 </article>
-      <aside class="friends"><h2>А если с чем-то не справишься, для тебя есть прекрасная компания</h2><div>${FRIENDS.map(x => `<section><h3>${x.name}</h3><p>${x.about}</p>${x.url ? `<a class="btn" href="${esc(x.url)}" target="_blank" rel="noopener">${x.button}</a>` : ''}</section>`).join('')}</div></aside>
+      <aside class="friends"><h2>А если тебе нужны направление и поддержка, ты найдёшь их в прекрасной компании</h2><div>${FRIENDS.map(x => `<section><h3>${x.name}</h3><p>${x.about}</p>${x.url ? `<a class="btn" href="${esc(x.url)}" target="_blank" rel="noopener">${x.button}</a>` : ''}</section>`).join('')}</div></aside>
       <div class="row"><button class="btn" id="post">Открытка для подруги</button><button class="btn alt" id="copy">Скопировать текст</button><button class="btn alt" id="again">Выбрать другие карты</button></div>
       <p class="note">Это игра и маленькое волшебство. Верить можно, но решать всё равно тебе.</p></section>`;
     document.getElementById('post').onclick = e => postcard(f, e.currentTarget);
