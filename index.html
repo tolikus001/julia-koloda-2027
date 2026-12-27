@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Новогодняя колода чудес</title>
+<meta name="claude:search" content="Новогодняя игра-предсказание с 21 сказочной метафорической картой. Участница трижды выбирает одну из трёх открытых карт: про прошедший год, подарок себе и год впереди, отвечает на вопросы и получает волшебное предсказание. Рисованные принцессы и феи на сливовом фоне с розовым акцентом. Гадание, МАК, новогоднее предсказание.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Вытяни три волшебные карты и узнай, что приготовил тебе 2027-й.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600&family=Montserrat:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#32132a;--ink:#fff0f3;--soft:#ffc4d6;--hot:#f0437f;--hotter:#b81f57}
+*{box-sizing:border-box;min-width:0}
+html,body{min-height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Montserrat,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Lora,Georgia,serif;font-weight:500;line-height:1.12;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,6.6vw,58px)}h2{font-size:clamp(27px,4.8vw,42px)}h3{font-size:22px}
+p{margin:0}
+#sky{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#land{position:fixed;left:0;right:0;bottom:0;width:100%;height:24vh;pointer-events:none}
+main{position:relative;min-height:100svh;max-width:1080px;margin:auto;padding:64px 16px 72px;display:grid;align-items:center}
+#sound{position:absolute;z-index:3;top:12px;right:16px;background:none;border:0;color:var(--soft);font:600 15px Montserrat,sans-serif;min-height:44px;padding:0 8px;cursor:pointer}
+.scene{display:grid;gap:24px;justify-items:center;text-align:center;animation:in .6s both}
+.scene>p{max-width:34em}
+@keyframes in{from{transform:translateY(14px)}}
+.btn{background:var(--hot);color:#fff;border:0;border-radius:999px;font:800 18px Montserrat,sans-serif;padding:14px 30px;min-height:52px;cursor:pointer;box-shadow:0 5px 0 #8f1741}
+.btn:hover{background:#f04a80}.btn:active{transform:translateY(4px);box-shadow:0 1px 0 #8f1741}
+.btn.alt{background:none;box-shadow:inset 0 0 0 2px var(--soft);color:var(--soft)}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.fan{display:flex;justify-content:center;margin:10px 0 18px}
+.fan .face{width:clamp(96px,23vw,190px);margin:0 clamp(-22px,-2vw,-10px);transform:rotate(var(--r)) translateY(var(--y))}
+.face{display:block;aspect-ratio:2/3;border-radius:9%/6%;overflow:hidden;border:clamp(4px,.7vw,7px) solid #fff3ea;background:#fff3ea;box-shadow:0 12px 24px #1405105e}
+.face svg,.face img{display:block;width:100%;height:100%;object-fit:cover;border-radius:5%/3.4%}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,3vw,32px);width:100%;max-width:700px}
+.pick{background:none;border:0;padding:0;cursor:pointer;border-radius:16px;align-self:start;transition:transform .35s,opacity .5s;animation:deal .6s both;animation-delay:calc(var(--i)*.13s)}
+@keyframes deal{from{transform:translateY(-50px) rotate(-8deg)}}
+.pick:hover{transform:translateY(-10px) rotate(-1.5deg)}
+.pick b{display:block;margin-top:10px;color:var(--soft);font:600 clamp(13px,2.4vw,17px)/1.25 Montserrat,sans-serif}.on{transform:scale(1.06)!important}.off{opacity:.15;pointer-events:none}
+.steps{display:flex;gap:10px;justify-content:center;list-style:none;margin:0;padding:0;font-size:15px;color:#d9a9c0}
+.steps li{display:flex;align-items:center;gap:7px}.steps li::before{content:"";width:12px;height:12px;border-radius:50%;border:2px solid currentColor}
+.steps .now{color:var(--ink);font-weight:800}.steps .was::before,.steps .now::before{background:var(--hot);border-color:var(--hot)}
+.talk{display:grid;grid-template-columns:minmax(0,290px) minmax(0,1fr);gap:clamp(24px,5vw,60px);align-items:center;width:100%;text-align:left;animation:in .6s both}
+.talk .side{display:grid;gap:16px}
+.opts{display:grid;gap:10px}
+.opts button{text-align:left;background:#4b1f3f;color:var(--ink);border:2px solid #7d3f69;border-radius:16px;padding:11px 16px;min-height:48px;font:600 17px/1.35 Montserrat,sans-serif;cursor:pointer}
+.opts button:hover{background:#5f2a50;border-color:var(--soft)}
+form{display:flex;gap:10px}
+input{flex:1;width:100%;background:#fff3ea;color:#23303a;border:0;border-radius:16px;padding:12px 16px;font:600 17px Montserrat,sans-serif;min-height:52px}
+input::placeholder{color:#6b6a72}
+form .btn{padding:12px 20px;font-size:16px}
+#name{max-width:330px;text-align:center}
+.trio{display:flex;justify-content:center;gap:clamp(8px,2.5vw,24px);width:100%}
+.trio figure{margin:0;flex:0 1 170px;display:grid;gap:9px;align-content:start}
+.trio figcaption{font-size:15px;line-height:1.3;color:var(--soft)}
+.scroll{background:#fff3ea;color:#33232d;border-radius:28px;padding:clamp(24px,5vw,52px);max-width:760px;width:100%;text-align:left;display:grid;gap:18px;box-shadow:0 16px 34px #1405105e}
+.scroll h2{color:var(--hotter)}.scroll h3{color:var(--hotter);margin-top:6px}
+.scroll .fate{font:400 clamp(20px,3.3vw,27px)/1.42 Lora,Georgia,serif}
+.row{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+.note{font-size:14px;color:#dcb3c6}
+.wait{font:400 clamp(26px,5vw,38px)/1.2 Lora,Georgia,serif;text-align:center}
+.spin{width:120px;margin:0 auto 20px;display:block;animation:sp 3s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+@media(max-width:640px){.talk{grid-template-columns:minmax(0,1fr);justify-items:center;gap:20px}.talk .face{width:min(52vw,210px)}.talk .side{width:100%}.steps li{font-size:14px}main{align-items:start}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.opts [aria-pressed=true]{background:var(--hot);border-color:#fff}
+.who{font-weight:800}.spell{background:var(--hotter);color:#fff;border-radius:18px;padding:18px 22px;text-align:center;font:500 clamp(23px,4.4vw,34px)/1.25 Lora,Georgia,serif;margin-top:6px}.spell span{display:block;font:600 14px/1.5 Montserrat,sans-serif;margin-bottom:4px}
+.wishes{display:grid;gap:12px;margin:6px 0}.wishes section{background:#ffd9e4;border-radius:18px;padding:16px 20px}.wishes h3{margin:0 0 6px}
+dialog{border:0;padding:18px;border-radius:24px;background:#4b1f3f;color:var(--ink);max-width:min(92vw,430px);max-height:94svh;text-align:center}dialog::backdrop{background:#1a0815d9}
+dialog img{display:block;margin:0 auto 12px;max-width:100%;max-height:66svh;border-radius:14px}dialog .row{margin-top:14px}dialog .btn{font-size:16px;padding:12px 22px}
+.all{background:#32132a;color:#fff0f3;border-radius:22px;padding:28px 24px;text-align:center;display:grid;gap:10px;margin:8px 0}.all p{font:500 clamp(21px,3.8vw,29px)/1.4 Lora,Georgia,serif}
+.friends{width:100%;max-width:760px;display:grid;gap:18px;margin:8px 0}.friends h2{font-size:clamp(24px,4.4vw,34px)}.friends div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px}.friends section{background:#4b1f3f;border-radius:22px;padding:22px 18px;display:grid;gap:8px;justify-items:center;align-content:start}a.btn{display:inline-flex;align-items:center;text-decoration:none;font-size:16px;margin-top:8px}
+</style>
+</head>
+<body>
+<svg id="sky" aria-hidden="true"></svg>
+<svg id="land" viewBox="0 0 1200 240" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path transform="translate(300 0)" fill="#4b1d3f" d="M430 240V140h24V96l18-40 18 40v44h34V70l24-54 24 54v40h30V84l20-46 20 46v56h40v-30l16-36 16 36v130Z"/><path fill="#5d274d" d="M0 170Q250 110 560 190T1200 150V240H0Z"/></svg>
+<button id="sound" type="button" aria-pressed="true">Звук включён</button>
+<main id="app" aria-live="polite"></main>
+<dialog id="card" aria-label="Открытка с предсказанием"><img id="cardimg" alt="Открытка с твоим титулом на 2027 год"><p>Задержи палец на картинке, чтобы сохранить её. На компьютере нажми правой кнопкой.</p><div class="row"><button class="btn" id="send" type="button" hidden>Отправить</button><button class="btn alt" id="close" type="button">Закрыть</button></div></dialog>
+<script src="cards.js"></script>
+<script>
+{
+const app = document.getElementById('app');
+const YEAR = 2027; // какой год предсказываем
+// подпись в конце: вставьте ссылки, и под именами появятся кнопки
+const FRIENDS = [
+  {name:'Юлия Родочинская', about:'и её нейроклуб', button:'Вступить в нейроклуб', url:'https://julia-marketing.ru/aiclub'},
+  {name:'Анатолий Фёдоров', about:'и его консультации', button:'Открыть приложение', url:'https://t.me/Psyquest_app'}
+];
+const STEPS = [
+  {tab:'Мой год', title:'Каким был твой год?', hint:'Вспомни его целиком, от января до сегодняшнего вечера. Какая из этих карт на него похожа?', ask:'Какие свои сильные стороны ты берёшь с собой в новый год?', own:'Или назови свою',
+   a:[['Моя нежность','С виду пёрышко, а на деле тяжёлая артиллерия. Перед тобой складывают оружие крепости, начальники и самые колючие ёжики.'],
+      ['Моя смелость','Коленки дрожат, а ты идёшь. Драконы говорят, что это нормально: у них перед тобой тоже дрожат.'],
+      ['Моё умение начинать заново','У кошки девять жизней, у тебя, похоже, безлимит. Феникс просит дать ему пару уроков.'],
+      ['Моя мудрость','Сова хотела дать тебе совет, послушала тебя пять минут и достала блокнот.'],
+      ['Моё чувство юмора','Беда постучалась, услышала, как ты хохочешь, извинилась и ушла по другому адресу.'],
+      ['Моё большое сердце','Внутри у тебя целое королевство, и все там давно прописаны. В этом году тебе наконец выделяют лучшую комнату, с балконом.']]},
+  {tab:'Подарок', title:'Какой подарок тебя ждёт?', hint:'Каждая из них несёт подарок. Не выбирай умом, возьми карту, от которой теплеет внутри.', ask:'Как ты подаришь себе это в праздники?', own:'Или придумай свой способ',
+   a:[['Тишина, плед и никаких планов','Вскрывать в берлоге. Медведи одобряют: до весны не беспокоить, лапу не трясти, на вопросы не отвечать.'],
+      ['Красивое платье и повод сиять','Вскрывать при полном параде. Зеркало просило предупредить заранее: ему нужны тёмные очки.'],
+      ['Шумный стол и любимые люди','Вскрывать хором, между вторым тостом и третьим салатом. От хохота содержимое увеличивается вдвое.'],
+      ['Дорога и новые места','Вскрывать там, где навигатор разведёт руками и скажет: «Дальше я сам не был».'],
+      ['Детская радость: снег, сказки, мандарины','Вскрывать липкими руками и с мокрыми варежками. Взрослым без разрешения внутренней девочки не выдаётся.']]},
+  {tab:'Новый год', title:'Какой год у тебя впереди?', hint:'Сделай вдох и загадай. Какой из них ты хочешь быть в новом году?', ask:'Каким ты видишь свой 2027-й?', own:'Или загадай своё',
+   a:[['Спокойным и уютным','Драма звонила. Ей сказали, что ты здесь больше не живёшь, а трубку взял кот и замурлыкал.'],
+      ['Полным любви','Купидон взял на твой адрес сверхурочные. Говорит, работы на весь год, и попросил колчан побольше.'],
+      ['Смелым, с большими переменами','Пристегнись. Ветер уже переставляет дорожные указатели, и все они теперь показывают на тебя.'],
+      ['Богатым и успешным','Гномы второй день таскают к твоему порогу что-то тяжёлое и звенящее. Просят расписаться и расширить дверь.'],
+      ['Творческим и лёгким','Музы бросили жребий, кто к тебе полетит, поругались и летят все. Готовь насест и чай.']]}
+];
+const MONTHS = ['январе','феврале','марте','апреле','мае','июне','июле','августе','сентябре','октябре','ноябре','декабре'];
+const LOVE = ["Кто-то возьмёт тебя за руку, и вы оба на секунду оторвётесь от земли. Прохожие сделают вид, что так и надо.", "Тебя обнимут на три секунды дольше обычного. За эти три секунды во всём городе зажгутся окна.", "Ты засмеёшься, и кто-то рядом подумает: «Вот бы слушать это всю жизнь». И останется слушать.", "Одна старая обида соберёт чемодан и съедет. В освободившейся комнате окажется балкон с видом на море.", "Тебе скажут те самые слова в самом нелепом месте, над кастрюлей или в лифте. Лифт на всякий случай поедет выше последнего этажа.", "Ты перестанешь идти на цыпочках и пойдёшь в полный рост. Под каблуками начнут распускаться подснежники.", "Рядом с тобой будут петь мимо нот, танцевать в носках и звать тебя смотреть на звёзды в три часа ночи. Звёзды тоже придут.", "Близкий человек посмотрит на тебя так, будто увидел впервые. Ты обернёшься проверить, кто там сзади. А там только твои крылья.", "Твоё сердце распахнёт все окна разом. Сквозняком унесёт пыль, а занавески до самой осени будут танцевать.", "Тебе напишут среди ночи: «Просто хочу, чтобы ты была». Ты прочтёшь это, стоя босиком, и пол станет тёплым."];
+const WORK = ["Ты постучишь в огромную дверь, а она откроется от одного касания. Внутри уже накрыт стол и стоит табличка с твоим именем.", "Твоя «просто идейка» выпьет воды, посмотрит на солнце и к лету вымахает выше крыши. Соседи будут приходить посидеть в тени.", "Ты назовёшь свою цену, не опуская глаз. Повиснет тишина, а потом кто-то выдохнет: «Наконец-то вы к нам пришли».", "Однажды ты поднимешь голову от дел и увидишь, что лестница, по которой ты карабкалась, давно кончилась. Ты уже какое-то время идёшь по облакам.", "Твоё имя произнесут в комнате, где тебя нет, и в ней станет светлее. Через неделю тебе пришлют ключи от этой комнаты.", "Ты поставишь точку в деле, которое тянуло вниз. Точка оттолкнётся от бумаги и улетит, а ты следом.", "Появятся люди, которые на самую безумную твою мысль спросят только одно: «Во сколько вылетаем?»", "То, что ты делаешь одной левой, кому-то покажется чудом. Ты посмотришь на свою левую с уважением и достанешь правую.", "Ты начнёшь с чистого стола, одной чашки и дрожащей строчки. К зиме по этой строчке будут ходить поезда.", "На карте твоего дела вдруг обнаружится целый материк. Назови его как хочешь, первооткрывателям не указывают."];
+const JOY = ["Одним утром ты распахнёшь окно, а там всё новое: воздух, свет, ты. И весь день впереди, непочатый, как первый снег.", "Вернётся то, что ты обожала в десять лет. Встанет на пороге с разбитой коленкой и спросит: «Гулять выйдешь?»", "Ты станцуешь посреди улицы. Сначала подхватит фонарь, потом трамвай, а потом и весь город вспомнит движения.", "Ты купишь билет, платье или барабан. Неважно что: главное, с каким лицом ты будешь нести это домой.", "Ты будешь идти по своим делам и вдруг заметишь, что напеваешь. Птицы подстроятся под твою тональность.", "Однажды ты засмеёшься так, что с плеч свалится всё, что на них лежало. Обратно не поднимай, оно уже укатилось.", "Небо устроит такой закат, что ты не полезешь за телефоном. Постоишь, вдохнёшь и станешь на полметра выше.", "Счастье придёт без звонка, в домашнем, и останется ночевать. Утром выяснится, что оно привезло с собой все чемоданы.", "Ты прыгнешь в то, на что долго смотрела с берега. Вода окажется тёплой, а плавать ты, как выяснится, умела всегда.", "В самый обычный четверг ты почувствуешь лёгкость между лопатками. Не пугайся и не чеши: растут."];
+const EDICTS = ["Стена, в которую ты упиралась, нарисована. Проведи по ней рукой: видишь, краска ещё свежая. А за ней ветер и поле до горизонта.", "Ночью над твоим домом разобрали крышу. Не сердись, так надо: звёзды просили, чтобы ты их лучше видела.", "Картограф принёс карту твоего года и извинился: края он не нашёл. Шёл, шёл, а она всё не кончается.", "Разбегись. Нет, не проверяй шнурки и не ищи глазами, кто разрешит. Слышишь, как за спиной шумит? Это твоё.", "Клетка, оказывается, всё это время стояла без дверцы. Птица внутри чистит перья и щурится на солнце. Смотри, полетела.", "Горизонт долго делал вид, что он линия. Подойди ближе: это порог, и на нём уже лежит коврик с твоим именем.", "Где-то далеко море уже перебирает волны, выбирая ту, на которой ты приплывёшь. Выбрало самую высокую."];
+const MEETS = ['Женщина в невероятной шляпе. Спроси, где купила: разговор свернёт совсем не к шляпам.','Человек, который засмеётся над твоей шуткой раньше, чем ты её закончишь.','Кто-то с чемоданом и отличным предложением. Сначала предложение, потом чемодан.','Старая знакомая, которая стала совсем другой. Она скажет то же самое про тебя.','Ребёнок, который задаст вопрос, от которого ты три дня не сможешь уснуть, а на четвёртый всё решишь.','Некто с зелёными глазами и тайной. Карты расплываются, но, возможно, это кот.','Попутчица, которая случайно расскажет тебе твоё же будущее.','Человек, с которым вы сначала поспорите. Громко. Потом будете вспоминать это на каждом празднике.','Ты сама, лет на пять смелее. Узнаешь по походке.'];
+const RITES = ['Напиши одно желание на бумажке и положи в зимний ботинок до утра.','В полночь прошепчи желание в бокал и выпей до дна.','Съешь мандарин и загадай по желанию на каждую дольку.','Зажги свечу и назови вслух три вещи, за которые благодарна себе.','Выйди на минуту на улицу и поздоровайся с новым годом по имени.','Подойди к зеркалу, надень воображаемую корону и скажи: «Это мой год».','Спрячь монетку в карман пальто и забудь о ней до весны.'];
+
+let s = {at:'start', step:0, name:'', deal:[], got:[], ans:[], picks:[]};
+let loud = true, ctx, timer;
+const esc = t => String(t).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const face = i => `<span class="face">${cardArt(i)}</span>`;
+const steps = () => `<ol class="steps">${STEPS.map((x, i) => `<li class="${i < s.step ? 'was' : i === s.step ? 'now' : ''}">${x.tab}</li>`).join('')}</ol>`;
+
+function chime(notes) {
+  if (!loud) return;
+  try {
+    ctx = ctx || new (window.AudioContext || window.webkitAudioContext)(); ctx.resume();
+    notes.forEach((f, i) => { const o = ctx.createOscillator(), g = ctx.createGain(), t = ctx.currentTime + i * .11;
+      o.type = 'sine'; o.frequency.value = f; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.11, t + .02); g.gain.exponentialRampToValueAtTime(.001, t + 1.1);
+      o.connect(g).connect(ctx.destination); o.start(t); o.stop(t + 1.2); });
+  } catch (e) {}
+}
+function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function deal() { s.deal = shuffle(CARDS.map((_, i) => i).filter(i => !s.got.includes(i) && !s.deal.includes(i))).slice(0, 3); s.at = 'pick'; draw(); }
+function answer(x) { s.ans[s.step] = x; chime([660, 880]); if (s.step < 2) { s.step++; deal(); } else { s.luck = Array.from({length: 10}, Math.random); s.at = 'wait'; draw(); } }
+
+// отклик на ответ своими словами: сам ответ не повторяем
+const OWN = [
+  ['А ещё у тебя есть кое-что, чего нет ни в одной волшебной книге. Библиотекарь волнуется и срочно заводит новую полку.','И есть тайный козырь. Колода увидела, присвистнула и сделала вид, что так и было задумано.','А про остальное карты говорят шёпотом и с уважением: такое не купишь и не наколдуешь, с этим только родиться.'],
+  ['Вскрывать по твоему собственному рецепту. Фея-крёстная подсмотрела, записала на рукаве и делает вид, что сама придумала.','Способ вскрытия признан новаторским. Эльфы аплодируют стоя, один прослезился в колпак.','Вскрывать именно так, как ты решила. Феи провели совещание и не нашли, что улучшить.'],
+  ['Небесная канцелярия прочла, ахнула и поставила печать «Исполнить». Звёзды уже двигают мебель.','Звезда, на которую это загадано, покраснела и пообещала постараться.','Заявку передавали из рук в руки, и каждый ангел улыбался. Сейчас она лежит в стопке «Срочно, прекрасное».']];
+const own = (k, x) => OWN[k][[...x].reduce((a, c) => a + c.codePointAt(0), 0) % 3];
+function fortune() {
+  const [a, b, c] = s.got.map(i => CARDS[i]);
+  const say = (k, own) => s.ans[k].i >= 0 ? STEPS[k].a[s.ans[k].i][1] : own(s.ans[k].text.replace(/[.\s]+$/, ''));
+  const st = s.ans[0], own0 = st.text.replace(/[.\s]+$/, '');
+  const old = [...st.picks.map(i => STEPS[0].a[i][1]), ...(own0 ? [own(0, own0)] : [])].join(' ');
+  const R = (k, len) => Math.floor(s.luck[k] * len);
+  return {a, b, c, title: `${s.name ? s.name + ', твой' : 'Твой'} титул в ${YEAR} году`, rank: `${c.title} ${b.extra}`, meet: MEETS[R(0, MEETS.length)], love: LOVE[R(1, LOVE.length)], work: WORK[R(2, WORK.length)], joy: JOY[R(3, JOY.length)], edict: EDICTS[R(7, EDICTS.length)],
+    old,
+    gift: say(1, x => own(1, x)),
+    wish: say(2, x => own(2, x)),
+    month: MONTHS[R(8, 12)], rite: RITES[R(9, RITES.length)]};
+}
+function plain(f) { return `${f.title}: ${f.rank}\n\n${f.c.fate}\n\n${f.wish}\n\nО любви. ${f.love}\n\nО деле. ${f.work}\n\nО счастье. ${f.joy}\n\nСуперсила. ${f.old}\n\nПодарок: ${f.b.q.toLowerCase()}. ${f.gift}\n\nВстреча года. ${f.meet}\n\nЧудо жди в ${f.month}. Примета: ${f.c.sign}.\n\nЗаклинание года: «${f.c.spell}»\n\n${f.rite}\n\n${f.edict}\n\nА если с чем-то не справишься, для тебя есть прекрасная компания:\n${FRIENDS.map(x => `${x.name} ${x.about}${x.url ? ': ' + x.url : ''}`).join('\n')}`; }
+
+// открытка 1080×1920: карта, титул, пожелание о счастье и заклинание
+async function postcard(f, btn) {
+  btn.disabled = true;
+  try {
+    await Promise.all([document.fonts.load('600 60px Lora', 'Яя'), document.fonts.load('600 34px Montserrat', 'Яя')]);
+    const cv = document.createElement('canvas'); cv.width = 1080; cv.height = 1920;
+    const g = cv.getContext('2d'); g.fillStyle = '#32132a'; g.fillRect(0, 0, 1080, 1920);
+    g.fillStyle = '#fff0f3';
+    for (let i = 0; i < 90; i++) { if (i * 383.1 % 1920 > 940 && i * 383.1 % 1920 < 1560) continue; g.globalAlpha = .3 + i % 5 * .13; g.beginPath(); g.arc(i * 667.4 % 1080, i * 383.1 % 1920, i % 7 ? 3 : 6, 0, 7); g.fill(); }
+    g.globalAlpha = 1; g.textAlign = 'center';
+    const text = (str, font, color, y, lh, w = 920) => { g.font = font; g.fillStyle = color; let line = '';
+      for (const word of str.split(' ')) { const next = line ? line + ' ' + word : word; if (line && g.measureText(next).width > w) { g.fillText(line, 540, y); y += lh; line = word; } else line = next; }
+      g.fillText(line, 540, y); return y + lh; };
+    const box = document.createElement('div'); box.innerHTML = cardArt(s.got[2]); const el = box.firstElementChild, im = new Image();
+    if (el.tagName === 'IMG') im.src = el.src;
+    else { el.setAttribute('xmlns', 'http://www.w3.org/2000/svg'); el.setAttribute('width', 800); el.setAttribute('height', 1200); im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(new XMLSerializer().serializeToString(el)); }
+    await im.decode();
+    text(f.title, '600 40px Montserrat, sans-serif', '#ffc4d6', 120, 52);
+    g.fillStyle = '#fff3ea'; g.beginPath(); g.roundRect(290, 170, 500, 750, 44); g.fill();
+    g.save(); g.beginPath(); g.roundRect(304, 184, 472, 722, 32); g.clip();
+    const k = Math.max(472 / im.width, 722 / im.height); g.drawImage(im, 540 - im.width * k / 2, 545 - im.height * k / 2, im.width * k, im.height * k); g.restore();
+    let y = text(f.rank, '600 64px Lora, serif', '#fff0f3', 1020, 76);
+    text(f.edict, '500 38px Lora, serif', '#ffd9e4', y + 22, 54, 880);
+    g.fillStyle = '#f0437f'; g.beginPath(); g.roundRect(80, 1570, 920, 190, 44); g.fill();
+    text('Заклинание года', '600 32px Montserrat, sans-serif', '#fff', 1630, 0);
+    g.font = '600 52px Lora, serif'; const sp = '«' + f.c.spell + '»', sz = Math.min(52, 52 * 860 / g.measureText(sp).width); text(sp, `600 ${sz}px Lora, serif`, '#fff', 1708, 0, 2000);
+    text('Новогодняя колода чудес', '600 34px Montserrat, sans-serif', '#ffc4d6', 1845, 0);
+    const blob = await new Promise(r => cv.toBlob(r, 'image/png')), file = new File([blob], 'moy-2027.png', {type: 'image/png'});
+    const img = document.getElementById('cardimg'); if (img.src) URL.revokeObjectURL(img.src); img.src = URL.createObjectURL(blob);
+    const send = document.getElementById('send'); send.hidden = !(navigator.canShare && navigator.canShare({files: [file]}));
+    send.onclick = () => navigator.share({files: [file]}).catch(() => {});
+    document.getElementById('card').showModal();
+  } catch (e) { btn.textContent = 'Не получилось, попробуй ещё раз'; }
+  btn.disabled = false;
+}
+
+function draw() {
+  clearTimeout(timer);
+  const S = STEPS[s.step];
+  if (s.at === 'start') {
+    app.innerHTML = `<section class="scene"><div class="fan" aria-hidden="true">${[2, 0, 10, 4].map((c, i) => `<span class="face" style="--r:${[-13, -4, 5, 14][i]}deg;--y:${[14, 0, 0, 16][i]}px">${cardArt(c)}</span>`).join('')}</div>
+      <h1>Новогодняя колода чудес</h1><p>В колоде 21 принцесса и волшебница. Выбери три, которые тебе откликнутся: одна расскажет о твоём прошедшем годе, вторая принесёт подарок, третья заглянет в ${YEAR}-й.</p>
+      <form id="go" style="flex-direction:column;align-items:center;width:100%"><input id="name" maxlength="30" autocomplete="off" aria-label="Твоё имя" placeholder="Как тебя зовут?" value="${esc(s.name)}"><button class="btn">Перемешать колоду</button></form></section>`;
+    document.getElementById('go').onsubmit = e => { e.preventDefault(); s.name = document.getElementById('name').value.trim(); chime([523, 659, 784]); deal(); };
+    document.getElementById('name').oninput = e => s.name = e.target.value;
+  }
+  if (s.at === 'pick') {
+    app.innerHTML = `<section class="scene">${steps()}<h2>${S.title}</h2><p>${S.hint}</p><div class="three">${s.deal.map((c, i) => `<button class="pick" style="--i:${i}" data-c="${c}" >${face(c)}<b>${CARDS[c].n}</b></button>`).join('')}</div><button class="btn alt" id="more" type="button">Показать другие</button></section>`;
+    document.getElementById('more').onclick = () => { if (s.got.length > s.step) return; chime([523, 659]); deal(); };
+    app.querySelectorAll('.pick').forEach(b => b.onclick = () => {
+      if (s.got.length > s.step) return;
+      s.got[s.step] = +b.dataset.c; s.at = 'ask'; chime([784, 988, 1175, 1568]);
+      app.querySelectorAll('.pick').forEach(x => x.classList.add(x === b ? 'on' : 'off'));
+      timer = setTimeout(draw, 1100);
+    });
+  }
+  if (s.at === 'ask') {
+    const c = CARDS[s.got[s.step]];
+    const text = [c.past, `${c.q}. ${c.gift}`, c.omen][s.step];
+    app.innerHTML = `<section class="talk">${face(s.got[s.step])}<div class="side">${steps()}<h2>${c.n}</h2><p>${text}</p><h3>${S.ask}</h3>${s.step ? '' : '<p>Выбери до трёх.</p>'}<div class="opts">${S.a.map((x, i) => `<button type="button" data-i="${i}"${s.step ? '' : ` aria-pressed="${s.picks.includes(i)}"`}>${x[0]}</button>`).join('')}</div>
+      <form id="own"><input id="mine" maxlength="120" autocomplete="off" aria-label="${S.own}" placeholder="${S.own}"><button class="btn">Дальше</button></form></div></section>`;
+    app.querySelector('.steps').style.justifyContent = 'start';
+    app.querySelectorAll('.opts button').forEach(b => b.onclick = () => {
+      const i = +b.dataset.i;
+      if (s.step) return answer({text: b.textContent, i});
+      if (s.picks.includes(i)) s.picks = s.picks.filter(x => x !== i); else if (s.picks.length < 3) s.picks.push(i);
+      b.setAttribute('aria-pressed', s.picks.includes(i)); chime([660 + i * 60]);
+    });
+    document.getElementById('own').onsubmit = e => { e.preventDefault(); const m = document.getElementById('mine'), t = m.value.trim(); !s.step && (t || s.picks.length) ? answer({text: t, picks: [...s.picks]}) : t ? answer({text: t, i: -1}) : m.focus(); };
+  }
+  if (s.at === 'wait') {
+    app.innerHTML = `<div class="wait"><svg class="spin" viewBox="0 0 120 120" aria-hidden="true">${star(60, 60, 34, '#ffd54a') + star(60, 14, 12) + star(104, 60, 12) + star(60, 106, 12) + star(16, 60, 12)}</svg>Карты шепчутся между собой…</div>`;
+    chime([523, 587, 659, 784, 880, 1047, 1319]);
+    timer = setTimeout(() => { s.at = 'end'; draw(); }, 2600);
+  }
+  if (s.at === 'end') {
+    const f = fortune();
+    app.innerHTML = `<section class="scene"><div class="trio">${s.got.map((c, i) => `<figure>${face(c)}<figcaption>${CARDS[c].n}</figcaption></figure>`).join('')}</div>
+      <article class="scroll"><p class="who">${esc(f.title)}</p><h2>${f.rank}</h2><p class="fate">${f.c.fate}</p><p>${esc(f.wish)}</p>
+      <div class="wishes"><section><h3>О любви</h3><p>${f.love}</p></section><section><h3>О деле</h3><p>${f.work}</p></section><section><h3>О счастье</h3><p>${f.joy}</p></section></div>
+      <h3>Твоя суперсила</h3><p>${esc(f.old)}</p>
+      <h3>Подарок: ${f.b.q.toLowerCase()}</h3><p>${esc(f.gift)}</p>
+      <h3>Встреча года</h3><p>${f.meet}</p>
+      <h3>Чудо жди в ${f.month}</h3><p>Примета: ${f.c.sign}.</p>
+      <div class="spell"><span>Заклинание года, произносить вслух</span>«${f.c.spell}»</div>
+      <h3>Чтобы сбылось</h3><p>${f.rite}</p>
+      <div class="all"><p>${f.edict}</p></div>
+</article>
+      <aside class="friends"><h2>А если с чем-то не справишься, для тебя есть прекрасная компания</h2><div>${FRIENDS.map(x => `<section><h3>${x.name}</h3><p>${x.about}</p>${x.url ? `<a class="btn" href="${esc(x.url)}" target="_blank" rel="noopener">${x.button}</a>` : ''}</section>`).join('')}</div></aside>
+      <div class="row"><button class="btn" id="post">Открытка для подруги</button><button class="btn alt" id="copy">Скопировать текст</button><button class="btn alt" id="again">Выбрать другие карты</button></div>
+      <p class="note">Это игра и маленькое волшебство. Верить можно, но решать всё равно тебе.</p></section>`;
+    document.getElementById('post').onclick = e => postcard(f, e.currentTarget);
+    document.getElementById('copy').onclick = async e => {
+      const b = e.currentTarget; try { await navigator.clipboard.writeText(plain(f)); b.textContent = 'Скопировано'; } catch (x) { b.textContent = 'Выдели текст и скопируй'; } };
+    document.getElementById('again').onclick = () => { s = {at:'start', step:0, name:s.name, deal:[], got:[], ans:[], picks:[]}; draw(); };
+  }
+  scrollTo(0, 0);
+}
+document.getElementById('close').onclick = () => document.getElementById('card').close();
+document.getElementById('sound').onclick = e => { loud = !loud; e.currentTarget.textContent = loud ? 'Звук включён' : 'Звук выключен'; e.currentTarget.setAttribute('aria-pressed', loud); };
+document.getElementById('sky').innerHTML = Array.from({length: 70}, (_, i) => `<circle cx="${(i * 61.8) % 100}%" cy="${(i * 37.3) % 92}%" r="${i % 7 ? 1.6 : 3}" fill="#fff3ea" opacity="${.25 + (i % 5) * .13}"/>`).join('');
+const hot = window.claude && window.claude.hot;
+if (hot && hot.snapshot) hot.snapshot(() => s);
+const boot = d => { if (d && d.at) s = d; draw(); };
+hot && hot.ready ? hot.ready(boot) : boot(hot && hot.data);
+}
+</script>
+</body>
+</html>
