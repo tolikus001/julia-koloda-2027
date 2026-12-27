@@ -17,9 +17,9 @@ h1{font-size:clamp(34px,6.6vw,58px)}h2{font-size:clamp(27px,4.8vw,42px)}h3{font-
 p{margin:0}
 #sky{opacity:.55;position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
 #land{position:fixed;left:0;right:0;bottom:0;width:100%;height:24vh;pointer-events:none}
-main{position:relative;min-height:100svh;max-width:1080px;margin:auto;padding:64px 16px 72px;display:grid;align-items:center}
+main{position:relative;min-height:100svh;max-width:1080px;margin:auto;padding:64px 16px 72px;display:grid;grid-template-columns:minmax(0,1fr);align-items:center}
 #sound{position:absolute;z-index:3;top:12px;right:16px;background:none;border:0;color:var(--soft);font:600 15px Montserrat,sans-serif;min-height:44px;padding:0 8px;cursor:pointer}
-.scene{display:grid;gap:24px;justify-items:center;text-align:center;animation:in .6s both}
+.scene{display:grid;grid-template-columns:minmax(0,1fr);width:100%;gap:24px;justify-items:center;text-align:center;animation:in .6s both}
 .scene>p{max-width:34em}
 @keyframes in{from{transform:translateY(14px)}}
 .btn{background:var(--hot);color:#fff;border:0;border-radius:999px;font:800 18px Montserrat,sans-serif;padding:14px 30px;min-height:52px;cursor:pointer;box-shadow:0 5px 0 #8f1741}
@@ -27,7 +27,7 @@ main{position:relative;min-height:100svh;max-width:1080px;margin:auto;padding:64
 .btn.alt{background:none;box-shadow:inset 0 0 0 2px var(--soft);color:var(--soft)}
 :focus-visible{outline:3px solid #fff;outline-offset:3px}
 .fan{display:flex;justify-content:center;margin:10px 0 18px}
-.fan .face{width:clamp(96px,23vw,190px);margin:0 clamp(-22px,-2vw,-10px);transform:rotate(var(--r)) translateY(var(--y))}
+.fan .face{width:clamp(66px,23vw,190px);margin:0 clamp(-22px,-2vw,-10px);transform:rotate(var(--r)) translateY(var(--y))}
 .face{display:block;aspect-ratio:2/3;border-radius:9%/6%;overflow:hidden;border:clamp(4px,.7vw,7px) solid #fff3ea;background:#fff3ea;box-shadow:0 12px 24px #1405105e}
 .face svg,.face img{display:block;width:100%;height:100%;object-fit:cover;border-radius:5%/3.4%}
 .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,3vw,32px);width:100%;max-width:700px}
@@ -35,7 +35,7 @@ main{position:relative;min-height:100svh;max-width:1080px;margin:auto;padding:64
 @keyframes deal{from{transform:translateY(-50px) rotate(-8deg)}}
 .pick:hover{transform:translateY(-10px) rotate(-1.5deg)}
 .pick b{display:block;margin-top:10px;color:var(--soft);font:600 clamp(13px,2.4vw,17px)/1.25 Montserrat,sans-serif}.on{transform:scale(1.06)!important}.off{opacity:.15;pointer-events:none}
-.steps{display:flex;gap:10px;justify-content:center;list-style:none;margin:0;padding:0;font-size:15px;color:#d9a9c0}
+.steps{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;list-style:none;margin:0;padding:0;font-size:15px;color:#d9a9c0}
 .steps li{display:flex;align-items:center;gap:7px}.steps li::before{content:"";width:12px;height:12px;border-radius:50%;border:2px solid currentColor}
 .steps .now{color:var(--ink);font-weight:800}.steps .was::before,.steps .now::before{background:var(--hot);border-color:var(--hot)}
 .talk{display:grid;grid-template-columns:minmax(0,290px) minmax(0,1fr);gap:clamp(24px,5vw,60px);align-items:center;width:100%;text-align:left;animation:in .6s both}
@@ -67,7 +67,9 @@ dialog{border:0;padding:18px;border-radius:24px;background:#4b1f3f;color:var(--i
 dialog img{display:block;margin:0 auto 12px;max-width:100%;max-height:66svh;border-radius:14px}dialog .row{margin-top:14px}dialog .btn{font-size:16px;padding:12px 22px}
 .all{background:#32132a;color:#fff0f3;border-radius:22px;padding:28px 24px;text-align:center;display:grid;gap:10px;margin:8px 0}.all p{font:500 clamp(21px,3.8vw,29px)/1.4 Lora,Georgia,serif}
 .friends{width:100%;max-width:760px;display:grid;gap:18px;margin:8px 0}.friends h2{font-size:clamp(24px,4.4vw,34px)}.friends div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px}.friends section{background:#4b1f3f;border-radius:22px;padding:22px 18px;display:grid;gap:8px;justify-items:center;align-content:start}a.btn{display:inline-flex;align-items:center;text-decoration:none;font-size:16px;margin-top:8px}
-.btn:disabled{opacity:.45;cursor:default}.side .btn{justify-self:start}
+.btn:disabled{opacity:.45;cursor:default}.side .btn{justify-self:center}.talk h2,.talk h3,.talk h3+p,.scroll h2,.scroll h3,.who{text-align:center}
+html{overflow-x:clip}h1,h2,h3,.fate,.spell{overflow-wrap:break-word}dialog{width:min(92vw,430px);margin:auto}
+@media(max-width:380px){.scroll{padding:22px 18px}.scroll h2{font-size:25px}.trio figcaption,.pick b{font-size:12.5px;overflow-wrap:anywhere;hyphens:auto}.steps{gap:8px}.steps li{font-size:13px;gap:5px}}
 </style>
 </head>
 <body>
@@ -80,6 +82,7 @@ dialog img{display:block;margin:0 auto 12px;max-width:100%;max-height:66svh;bord
 <script>
 {
 const app = document.getElementById('app');
+const SITE = 'tolikus001.github.io/julia-koloda-2027'; // адрес на открытке и в пересланном тексте
 const YEAR = 2027; // какой год предсказываем
 // подпись в конце: вставьте ссылки, и под именами появятся кнопки
 const FRIENDS = [
@@ -132,20 +135,20 @@ function chime(notes) {
 }
 function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 function deal() { s.deal = shuffle(CARDS.map((_, i) => i).filter(i => !s.got.includes(i) && !s.deal.includes(i))).slice(0, 3); s.at = 'pick'; draw(); }
-function answer(x) { s.ans[s.step] = x; chime([660, 880]); if (s.step < 2) { s.step++; deal(); } else { s.luck = Array.from({length: 10}, Math.random); s.at = 'wait'; draw(); } }
+function answer(x) { s.ans[s.step] = x; s.picks = []; chime([660, 880]); if (s.step < 2) { s.step++; deal(); } else { s.luck = Array.from({length: 10}, Math.random); s.at = 'wait'; draw(); } }
 
 function fortune() {
   const [a, b, c] = s.got.map(i => CARDS[i]);
-  const say = k => STEPS[k].a[s.ans[k].i][1];
-  const old = s.ans[0].picks.map(i => STEPS[0].a[i][1]).join(' ');
+  const say = k => s.ans[k].picks.map(i => STEPS[k].a[i][1]);
+  const old = say(0).join(' '), wish = say(2).join(' ');
+  const gift = say(1).map((x, j) => j ? x.replace('Вскрывать ', ['Потом ещё раз ', 'И напоследок '][j - 1]) : x).join(' ');
   const R = (k, len) => Math.floor(s.luck[k] * len);
   return {a, b, c, title: `${s.name ? s.name + ', твой' : 'Твой'} титул в ${YEAR} году`, rank: `${c.title} ${b.extra}`, meet: MEETS[R(0, MEETS.length)], love: LOVE[R(1, LOVE.length)], work: WORK[R(2, WORK.length)], joy: JOY[R(3, JOY.length)], edict: EDICTS[R(7, EDICTS.length)],
     old,
-    gift: say(1),
-    wish: say(2),
+    gift, wish,
     month: MONTHS[R(8, 12)], rite: RITES[R(9, RITES.length)]};
 }
-function plain(f) { return `${f.title}: ${f.rank}\n\n${f.c.fate}\n\n${f.wish}\n\nО любви. ${f.love}\n\nО деле. ${f.work}\n\nО счастье. ${f.joy}\n\nСуперсила. ${f.old}\n\nПодарок: ${f.b.q.toLowerCase()}. ${f.gift}\n\nВстреча года. ${f.meet}\n\nЧудо жди в ${f.month}. Примета: ${f.c.sign}.\n\nЗаклинание года: «${f.c.spell}»\n\n${f.rite}\n\n${f.edict}\n\nА если с чем-то не справишься, для тебя есть прекрасная компания:\n${FRIENDS.map(x => `${x.name} ${x.about}${x.url ? ': ' + x.url : ''}`).join('\n')}`; }
+function plain(f) { return `${f.title}: ${f.rank}\n\n${f.c.fate}\n\n${f.wish}\n\nО любви. ${f.love}\n\nО деле. ${f.work}\n\nО счастье. ${f.joy}\n\nСуперсила. ${f.old}\n\nПодарок: ${f.b.q.toLowerCase()}. ${f.gift}\n\nВстреча года. ${f.meet}\n\nЧудо жди в ${f.month}. Примета: ${f.c.sign}.\n\nЗаклинание года: «${f.c.spell}»\n\n${f.rite}\n\n${f.edict}\n\nА если с чем-то не справишься, для тебя есть прекрасная компания:\n${FRIENDS.map(x => `${x.name} ${x.about}${x.url ? ': ' + x.url : ''}`).join('\n')}\n\nВытяни свою карту: https://${SITE}/`; }
 
 // открытка 1080×1920: карта, титул, пожелание о счастье и заклинание
 async function postcard(f, btn) {
@@ -173,11 +176,12 @@ async function postcard(f, btn) {
     g.fillStyle = '#f0437f'; g.beginPath(); g.roundRect(80, 1570, 920, 190, 44); g.fill();
     text('Заклинание года', '600 32px Montserrat, sans-serif', '#fff', 1630, 0);
     g.font = '600 52px Lora, serif'; const sp = '«' + f.c.spell + '»', sz = Math.min(52, 52 * 860 / g.measureText(sp).width); text(sp, `600 ${sz}px Lora, serif`, '#fff', 1708, 0, 2000);
-    text('Новогодняя колода чудес', '600 34px Montserrat, sans-serif', '#ffc4d6', 1845, 0);
+    text('Вытяни свою карту:', '600 32px Montserrat, sans-serif', '#ffc4d6', 1822, 0);
+    text(SITE, '600 32px Montserrat, sans-serif', '#fff0f3', 1868, 0, 1000);
     const blob = await new Promise(r => cv.toBlob(r, 'image/png')), file = new File([blob], 'moy-2027.png', {type: 'image/png'});
     const img = document.getElementById('cardimg'); if (img.src) URL.revokeObjectURL(img.src); img.src = URL.createObjectURL(blob);
     const send = document.getElementById('send'); send.hidden = !(navigator.canShare && navigator.canShare({files: [file]}));
-    send.onclick = () => navigator.share({files: [file]}).catch(() => {});
+    send.onclick = () => navigator.share({files: [file], text: 'Мой титул в 2027 году. А какой у тебя? https://' + SITE + '/'}).catch(() => {});
     document.getElementById('card').showModal();
   } catch (e) { btn.textContent = 'Не получилось, попробуй ещё раз'; }
   btn.disabled = false;
@@ -206,16 +210,14 @@ function draw() {
   if (s.at === 'ask') {
     const c = CARDS[s.got[s.step]];
     const text = [c.past, `${c.q}. ${c.gift}`, c.omen][s.step];
-    app.innerHTML = `<section class="talk">${face(s.got[s.step])}<div class="side">${steps()}<h2>${c.n}</h2><p>${text}</p><h3>${S.ask}</h3>${s.step ? '' : '<p>Выбери до трёх.</p>'}<div class="opts">${S.a.map((x, i) => `<button type="button" data-i="${i}"${s.step ? '' : ` aria-pressed="${s.picks.includes(i)}"`}>${x[0]}</button>`).join('')}</div>
-      ${s.step ? '' : `<button class="btn" id="next" type="button"${s.picks.length ? '' : ' disabled'}>Дальше</button>`}</div></section>`;
-    app.querySelector('.steps').style.justifyContent = 'start';
+    app.innerHTML = `<section class="talk">${face(s.got[s.step])}<div class="side">${steps()}<h2>${c.n}</h2><p>${text}</p><h3>${S.ask}</h3><p>Выбери до трёх.</p><div class="opts">${S.a.map((x, i) => `<button type="button" data-i="${i}" aria-pressed="${s.picks.includes(i)}">${x[0]}</button>`).join('')}</div>
+      <button class="btn" id="next" type="button"${s.picks.length ? '' : ' disabled'}>${s.step < 2 ? 'Дальше' : 'Узнать предсказание'}</button></div></section>`;
     app.querySelectorAll('.opts button').forEach(b => b.onclick = () => {
       const i = +b.dataset.i;
-      if (s.step) return answer({text: b.textContent, i});
       if (s.picks.includes(i)) s.picks = s.picks.filter(x => x !== i); else if (s.picks.length < 3) s.picks.push(i);
       b.setAttribute('aria-pressed', s.picks.includes(i)); document.getElementById('next').disabled = !s.picks.length; chime([660 + i * 60]);
     });
-    if (!s.step) document.getElementById('next').onclick = () => answer({picks: [...s.picks]});
+    document.getElementById('next').onclick = () => answer({picks: [...s.picks]});
   }
   if (s.at === 'wait') {
     app.innerHTML = `<div class="wait"><svg class="spin" viewBox="0 0 120 120" aria-hidden="true">${star(60, 60, 34, '#ffd54a') + star(60, 14, 12) + star(104, 60, 12) + star(60, 106, 12) + star(16, 60, 12)}</svg>Карты шепчутся между собой…</div>`;
