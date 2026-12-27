@@ -78,6 +78,7 @@ html{overflow-x:clip}h1,h2,h3,.fate,.spell{overflow-wrap:break-word}dialog{width
 @media(max-width:480px){.trio figcaption,.pick b{font-size:12px;line-height:1.3;margin-inline:-5px;overflow-wrap:normal;hyphens:manual}}
 @media(max-width:340px){.trio figcaption,.pick b{font-size:10.5px}}
 .scroll .rank{display:grid;gap:8px;justify-items:center;padding:6px 0 10px}.rank span{font-size:clamp(20px,3.4vw,27px);color:#b81f57}.rank b{font-weight:600;font-size:clamp(31px,6vw,50px);line-height:1.08}.rank i{font-style:italic;font-size:clamp(18px,3vw,24px);line-height:1.3;color:#6b3a58}@media(max-width:380px){.rank b{font-size:27px}}@media(max-width:340px){.rank b{font-size:23px}}.rank::after{content:'';width:72px;height:2px;margin-top:8px;border-radius:2px;background:#f0437f}
+.gift audio{width:100%;max-width:440px;margin:6px 0}.gift div.row{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
 </style>
 </head>
 <body>
@@ -91,8 +92,8 @@ html{overflow-x:clip}h1,h2,h3,.fate,.spell{overflow-wrap:break-word}dialog{width
 {
 const app = document.getElementById('app');
 const SITE = 'tolikus001.github.io/julia-koloda-2027'; // адрес на открытке и в пересланном тексте
-const YEAR = 2027;
-const MEDITATION = 'meditation-2027.pdf'; // когда появится запись, положить рядом mp3 и вписать его имя // какой год предсказываем
+const YEAR = 2027; // какой год предсказываем
+const MEDITATION = ''; // mp3 рядом с сайтом или прямая ссылка на файл; пока пусто, блок с медитацией не показывается
 // подпись в конце: вставьте ссылки, и под именами появятся кнопки
 const FRIENDS = [
   {name:'Юлия Родочинская', about:'и её нейроклуб', button:'Вступить в нейроклуб', url:'https://julia-marketing.ru/aiclub'},
@@ -283,11 +284,15 @@ function draw() {
       <h3>Чтобы сбылось</h3><p>${f.rite}</p>
       <div class="all"><p>${f.edict}</p></div>
 </article>
-      <aside class="friends gift"><h2>Подарок с собой</h2><div><section><h3>Год, который тебя ждёт</h3><p>Медитация-пожелание на ${YEAR} год: три сказки, спрятанные одна в другую. Около 20 минут.</p><a class="btn" href="${MEDITATION}" download="Медитация на 2027 год.${MEDITATION.split('.').pop()}">Скачать медитацию</a></section></div></aside>
+      ${MEDITATION ? `<aside class="friends gift"><h2>Подарок с собой</h2><div><section><h3>Год, который тебя ждёт</h3><p>Медитация-пожелание на ${YEAR} год. Устройся удобно, надень наушники и слушай. Около 20 минут.</p><audio id="med" controls preload="none" src="${MEDITATION}"></audio><div class="row"><a class="btn" href="${MEDITATION}" download="Медитация на ${YEAR} год.mp3">Скачать</a><button class="btn alt" id="medsend" type="button">Отправить</button></div></section></div></aside>` : ''}
       <aside class="friends"><h2>А если тебе нужны направление и поддержка, ты найдёшь их в прекрасной компании</h2><div>${FRIENDS.map(x => `<section><h3>${x.name}</h3><p>${x.about}</p>${x.url ? `<a class="btn" href="${esc(x.url)}" target="_blank" rel="noopener">${x.button}</a>` : ''}</section>`).join('')}</div></aside>
       <div class="row"><button class="btn" id="post">Открытка для подруги</button><button class="btn alt" id="copy">Скопировать текст</button><button class="btn alt" id="again">Пройти ещё раз</button></div>
       <p class="note">Это игра и маленькое волшебство. Верить можно, но решать всё равно тебе.</p></section>`;
     document.getElementById('post').onclick = e => postcard(f, e.currentTarget);
+    if (MEDITATION) document.getElementById('medsend').onclick = async e => {
+      const b = e.currentTarget, url = new URL(MEDITATION, location.href).href, text = `Дарю тебе медитацию на ${YEAR} год. Устройся удобно и слушай:`;
+      if (navigator.share) return navigator.share({text, url}).catch(() => {});
+      try { await navigator.clipboard.writeText(`${text} ${url}`); b.textContent = 'Ссылка скопирована'; } catch (x) { b.textContent = 'Не вышло, нажми «Скачать»'; } };
     document.getElementById('copy').onclick = async e => {
       const b = e.currentTarget; try { await navigator.clipboard.writeText(plain(f)); b.textContent = 'Скопировано'; } catch (x) { b.textContent = 'Выдели текст и скопируй'; } };
     document.getElementById('again').onclick = () => { s = {at:'start', step:0, name:s.name, deal:[], got:[], ans:[], picks:[], seed:Math.random()}; draw(); };
