@@ -15,7 +15,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Montserrat,sys
 h1,h2,h3{font-family:Lora,Georgia,serif;font-weight:500;line-height:1.12;margin:0;text-wrap:balance}
 h1{font-size:clamp(34px,6.6vw,58px)}h2{font-size:clamp(27px,4.8vw,42px)}h3{font-size:22px}
 p{margin:0}
-#sky{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#sky{opacity:.55;position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
 #land{position:fixed;left:0;right:0;bottom:0;width:100%;height:24vh;pointer-events:none}
 main{position:relative;min-height:100svh;max-width:1080px;margin:auto;padding:64px 16px 72px;display:grid;align-items:center}
 #sound{position:absolute;z-index:3;top:12px;right:16px;background:none;border:0;color:var(--soft);font:600 15px Montserrat,sans-serif;min-height:44px;padding:0 8px;cursor:pointer}
@@ -67,6 +67,7 @@ dialog{border:0;padding:18px;border-radius:24px;background:#4b1f3f;color:var(--i
 dialog img{display:block;margin:0 auto 12px;max-width:100%;max-height:66svh;border-radius:14px}dialog .row{margin-top:14px}dialog .btn{font-size:16px;padding:12px 22px}
 .all{background:#32132a;color:#fff0f3;border-radius:22px;padding:28px 24px;text-align:center;display:grid;gap:10px;margin:8px 0}.all p{font:500 clamp(21px,3.8vw,29px)/1.4 Lora,Georgia,serif}
 .friends{width:100%;max-width:760px;display:grid;gap:18px;margin:8px 0}.friends h2{font-size:clamp(24px,4.4vw,34px)}.friends div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px}.friends section{background:#4b1f3f;border-radius:22px;padding:22px 18px;display:grid;gap:8px;justify-items:center;align-content:start}a.btn{display:inline-flex;align-items:center;text-decoration:none;font-size:16px;margin-top:8px}
+.btn:disabled{opacity:.45;cursor:default}.side .btn{justify-self:start}
 </style>
 </head>
 <body>
@@ -86,20 +87,20 @@ const FRIENDS = [
   {name:'Анатолий Фёдоров', about:'и его консультации', button:'Открыть приложение', url:'https://t.me/Psyquest_app'}
 ];
 const STEPS = [
-  {tab:'Мой год', title:'Каким был твой год?', hint:'Вспомни его целиком, от января до сегодняшнего вечера. Какая из этих карт на него похожа?', ask:'Какие свои сильные стороны ты берёшь с собой в новый год?', own:'Или назови свою',
+  {tab:'Мой год', title:'Каким был твой год?', hint:'Вспомни его целиком, от января до сегодняшнего вечера. Какая из этих карт на него похожа?', ask:'Какие свои сильные стороны ты берёшь с собой в новый год?',
    a:[['Моя нежность','С виду пёрышко, а на деле тяжёлая артиллерия. Перед тобой складывают оружие крепости, начальники и самые колючие ёжики.'],
       ['Моя смелость','Коленки дрожат, а ты идёшь. Драконы говорят, что это нормально: у них перед тобой тоже дрожат.'],
       ['Моё умение начинать заново','У кошки девять жизней, у тебя, похоже, безлимит. Феникс просит дать ему пару уроков.'],
       ['Моя мудрость','Сова хотела дать тебе совет, послушала тебя пять минут и достала блокнот.'],
       ['Моё чувство юмора','Беда постучалась, услышала, как ты хохочешь, извинилась и ушла по другому адресу.'],
       ['Моё большое сердце','Внутри у тебя целое королевство, и все там давно прописаны. В этом году тебе наконец выделяют лучшую комнату, с балконом.']]},
-  {tab:'Подарок', title:'Какой подарок тебя ждёт?', hint:'Каждая из них несёт подарок. Не выбирай умом, возьми карту, от которой теплеет внутри.', ask:'Как ты подаришь себе это в праздники?', own:'Или придумай свой способ',
+  {tab:'Подарок', title:'Какой подарок тебя ждёт?', hint:'Каждая из них несёт подарок. Не выбирай умом, возьми карту, от которой теплеет внутри.', ask:'Как ты подаришь себе это в праздники?',
    a:[['Тишина, плед и никаких планов','Вскрывать в берлоге. Медведи одобряют: до весны не беспокоить, лапу не трясти, на вопросы не отвечать.'],
       ['Красивое платье и повод сиять','Вскрывать при полном параде. Зеркало просило предупредить заранее: ему нужны тёмные очки.'],
       ['Шумный стол и любимые люди','Вскрывать хором, между вторым тостом и третьим салатом. От хохота содержимое увеличивается вдвое.'],
       ['Дорога и новые места','Вскрывать там, где навигатор разведёт руками и скажет: «Дальше я сам не был».'],
       ['Детская радость: снег, сказки, мандарины','Вскрывать липкими руками и с мокрыми варежками. Взрослым без разрешения внутренней девочки не выдаётся.']]},
-  {tab:'Новый год', title:'Какой год у тебя впереди?', hint:'Сделай вдох и загадай. Какой из них ты хочешь быть в новом году?', ask:'Каким ты видишь свой 2027-й?', own:'Или загадай своё',
+  {tab:'Новый год', title:'Какой год у тебя впереди?', hint:'Сделай вдох и загадай. Какой из них ты хочешь быть в новом году?', ask:'Каким ты видишь свой 2027-й?',
    a:[['Спокойным и уютным','Драма звонила. Ей сказали, что ты здесь больше не живёшь, а трубку взял кот и замурлыкал.'],
       ['Полным любви','Купидон взял на твой адрес сверхурочные. Говорит, работы на весь год, и попросил колчан побольше.'],
       ['Смелым, с большими переменами','Пристегнись. Ветер уже переставляет дорожные указатели, и все они теперь показывают на тебя.'],
@@ -133,22 +134,15 @@ function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.fl
 function deal() { s.deal = shuffle(CARDS.map((_, i) => i).filter(i => !s.got.includes(i) && !s.deal.includes(i))).slice(0, 3); s.at = 'pick'; draw(); }
 function answer(x) { s.ans[s.step] = x; chime([660, 880]); if (s.step < 2) { s.step++; deal(); } else { s.luck = Array.from({length: 10}, Math.random); s.at = 'wait'; draw(); } }
 
-// отклик на ответ своими словами: сам ответ не повторяем
-const OWN = [
-  ['А ещё у тебя есть кое-что, чего нет ни в одной волшебной книге. Библиотекарь волнуется и срочно заводит новую полку.','И есть тайный козырь. Колода увидела, присвистнула и сделала вид, что так и было задумано.','А про остальное карты говорят шёпотом и с уважением: такое не купишь и не наколдуешь, с этим только родиться.'],
-  ['Вскрывать по твоему собственному рецепту. Фея-крёстная подсмотрела, записала на рукаве и делает вид, что сама придумала.','Способ вскрытия признан новаторским. Эльфы аплодируют стоя, один прослезился в колпак.','Вскрывать именно так, как ты решила. Феи провели совещание и не нашли, что улучшить.'],
-  ['Небесная канцелярия прочла, ахнула и поставила печать «Исполнить». Звёзды уже двигают мебель.','Звезда, на которую это загадано, покраснела и пообещала постараться.','Заявку передавали из рук в руки, и каждый ангел улыбался. Сейчас она лежит в стопке «Срочно, прекрасное».']];
-const own = (k, x) => OWN[k][[...x].reduce((a, c) => a + c.codePointAt(0), 0) % 3];
 function fortune() {
   const [a, b, c] = s.got.map(i => CARDS[i]);
-  const say = (k, own) => s.ans[k].i >= 0 ? STEPS[k].a[s.ans[k].i][1] : own(s.ans[k].text.replace(/[.\s]+$/, ''));
-  const st = s.ans[0], own0 = st.text.replace(/[.\s]+$/, '');
-  const old = [...st.picks.map(i => STEPS[0].a[i][1]), ...(own0 ? [own(0, own0)] : [])].join(' ');
+  const say = k => STEPS[k].a[s.ans[k].i][1];
+  const old = s.ans[0].picks.map(i => STEPS[0].a[i][1]).join(' ');
   const R = (k, len) => Math.floor(s.luck[k] * len);
   return {a, b, c, title: `${s.name ? s.name + ', твой' : 'Твой'} титул в ${YEAR} году`, rank: `${c.title} ${b.extra}`, meet: MEETS[R(0, MEETS.length)], love: LOVE[R(1, LOVE.length)], work: WORK[R(2, WORK.length)], joy: JOY[R(3, JOY.length)], edict: EDICTS[R(7, EDICTS.length)],
     old,
-    gift: say(1, x => own(1, x)),
-    wish: say(2, x => own(2, x)),
+    gift: say(1),
+    wish: say(2),
     month: MONTHS[R(8, 12)], rite: RITES[R(9, RITES.length)]};
 }
 function plain(f) { return `${f.title}: ${f.rank}\n\n${f.c.fate}\n\n${f.wish}\n\nО любви. ${f.love}\n\nО деле. ${f.work}\n\nО счастье. ${f.joy}\n\nСуперсила. ${f.old}\n\nПодарок: ${f.b.q.toLowerCase()}. ${f.gift}\n\nВстреча года. ${f.meet}\n\nЧудо жди в ${f.month}. Примета: ${f.c.sign}.\n\nЗаклинание года: «${f.c.spell}»\n\n${f.rite}\n\n${f.edict}\n\nА если с чем-то не справишься, для тебя есть прекрасная компания:\n${FRIENDS.map(x => `${x.name} ${x.about}${x.url ? ': ' + x.url : ''}`).join('\n')}`; }
@@ -213,15 +207,15 @@ function draw() {
     const c = CARDS[s.got[s.step]];
     const text = [c.past, `${c.q}. ${c.gift}`, c.omen][s.step];
     app.innerHTML = `<section class="talk">${face(s.got[s.step])}<div class="side">${steps()}<h2>${c.n}</h2><p>${text}</p><h3>${S.ask}</h3>${s.step ? '' : '<p>Выбери до трёх.</p>'}<div class="opts">${S.a.map((x, i) => `<button type="button" data-i="${i}"${s.step ? '' : ` aria-pressed="${s.picks.includes(i)}"`}>${x[0]}</button>`).join('')}</div>
-      <form id="own"><input id="mine" maxlength="120" autocomplete="off" aria-label="${S.own}" placeholder="${S.own}"><button class="btn">Дальше</button></form></div></section>`;
+      ${s.step ? '' : `<button class="btn" id="next" type="button"${s.picks.length ? '' : ' disabled'}>Дальше</button>`}</div></section>`;
     app.querySelector('.steps').style.justifyContent = 'start';
     app.querySelectorAll('.opts button').forEach(b => b.onclick = () => {
       const i = +b.dataset.i;
       if (s.step) return answer({text: b.textContent, i});
       if (s.picks.includes(i)) s.picks = s.picks.filter(x => x !== i); else if (s.picks.length < 3) s.picks.push(i);
-      b.setAttribute('aria-pressed', s.picks.includes(i)); chime([660 + i * 60]);
+      b.setAttribute('aria-pressed', s.picks.includes(i)); document.getElementById('next').disabled = !s.picks.length; chime([660 + i * 60]);
     });
-    document.getElementById('own').onsubmit = e => { e.preventDefault(); const m = document.getElementById('mine'), t = m.value.trim(); !s.step && (t || s.picks.length) ? answer({text: t, picks: [...s.picks]}) : t ? answer({text: t, i: -1}) : m.focus(); };
+    if (!s.step) document.getElementById('next').onclick = () => answer({picks: [...s.picks]});
   }
   if (s.at === 'wait') {
     app.innerHTML = `<div class="wait"><svg class="spin" viewBox="0 0 120 120" aria-hidden="true">${star(60, 60, 34, '#ffd54a') + star(60, 14, 12) + star(104, 60, 12) + star(60, 106, 12) + star(16, 60, 12)}</svg>Карты шепчутся между собой…</div>`;
