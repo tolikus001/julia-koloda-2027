@@ -91,7 +91,8 @@ html{overflow-x:clip}h1,h2,h3,.fate,.spell{overflow-wrap:break-word}dialog{width
 {
 const app = document.getElementById('app');
 const SITE = 'tolikus001.github.io/julia-koloda-2027'; // адрес на открытке и в пересланном тексте
-const YEAR = 2027; // какой год предсказываем
+const YEAR = 2027;
+const MEDITATION = 'meditation-2027.pdf'; // когда появится запись, положить рядом mp3 и вписать его имя // какой год предсказываем
 // подпись в конце: вставьте ссылки, и под именами появятся кнопки
 const FRIENDS = [
   {name:'Юлия Родочинская', about:'и её нейроклуб', button:'Вступить в нейроклуб', url:'https://julia-marketing.ru/aiclub'},
@@ -243,8 +244,8 @@ function draw() {
     document.getElementById('name').oninput = e => s.name = e.target.value;
   }
   if (s.at === 'pick') {
-    app.innerHTML = `<section class="scene">${steps()}<h2>${S.title}</h2><p>${S.hint}</p><div class="three">${s.deal.map((c, i) => `<button class="pick" style="--i:${i}" data-c="${c}" >${face(c)}<b>${CARDS[c].n}</b></button>`).join('')}</div><button class="btn alt" id="more" type="button">Показать другие</button></section>`;
-    document.getElementById('more').onclick = () => { if (s.got.length > s.step) return; chime([523, 659]); deal(); };
+    app.innerHTML = `<section class="scene">${steps()}<h2>${S.title}</h2><p>${S.hint}</p><div class="three">${s.deal.map((c, i) => `<button class="pick" style="--i:${i}" data-c="${c}" >${face(c)}<b>${CARDS[c].n}</b></button>`).join('')}</div>${s.swapped ? '' : '<button class="btn alt" id="more" type="button">Показать другие карты</button><p class="note">Сменить карты можно один раз</p>'}</section>`;
+    if (!s.swapped) document.getElementById('more').onclick = () => { if (s.got.length > s.step) return; s.swapped = true; chime([523, 659]); deal(); };
     app.querySelectorAll('.pick').forEach(b => b.onclick = () => {
       if (s.got.length > s.step) return;
       s.got[s.step] = +b.dataset.c; s.at = 'ask'; chime([784, 988, 1175, 1568]);
@@ -282,8 +283,9 @@ function draw() {
       <h3>Чтобы сбылось</h3><p>${f.rite}</p>
       <div class="all"><p>${f.edict}</p></div>
 </article>
+      <aside class="friends gift"><h2>Подарок с собой</h2><div><section><h3>Год, который тебя ждёт</h3><p>Медитация-пожелание на ${YEAR} год: три сказки, спрятанные одна в другую. Около 20 минут.</p><a class="btn" href="${MEDITATION}" download="Медитация на 2027 год.${MEDITATION.split('.').pop()}">Скачать медитацию</a></section></div></aside>
       <aside class="friends"><h2>А если тебе нужны направление и поддержка, ты найдёшь их в прекрасной компании</h2><div>${FRIENDS.map(x => `<section><h3>${x.name}</h3><p>${x.about}</p>${x.url ? `<a class="btn" href="${esc(x.url)}" target="_blank" rel="noopener">${x.button}</a>` : ''}</section>`).join('')}</div></aside>
-      <div class="row"><button class="btn" id="post">Открытка для подруги</button><button class="btn alt" id="copy">Скопировать текст</button><button class="btn alt" id="again">Выбрать другие карты</button></div>
+      <div class="row"><button class="btn" id="post">Открытка для подруги</button><button class="btn alt" id="copy">Скопировать текст</button><button class="btn alt" id="again">Пройти ещё раз</button></div>
       <p class="note">Это игра и маленькое волшебство. Верить можно, но решать всё равно тебе.</p></section>`;
     document.getElementById('post').onclick = e => postcard(f, e.currentTarget);
     document.getElementById('copy').onclick = async e => {
