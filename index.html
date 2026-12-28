@@ -228,7 +228,7 @@ async function postcard(f, btn) {
     const blob = await new Promise(r => cv.toBlob(r, 'image/png')), file = new File([blob], 'moy-2027.png', {type: 'image/png'});
     const img = document.getElementById('cardimg'); if (img.src) URL.revokeObjectURL(img.src); img.src = URL.createObjectURL(blob);
     const send = document.getElementById('send'); send.hidden = !(navigator.canShare && navigator.canShare({files: [file]}));
-    send.onclick = () => navigator.share({files: [file], text: 'Мой титул в 2027 году. А какой у тебя? https://' + SITE + '/'}).catch(() => {});
+    send.onclick = () => navigator.share({files: [file]}).catch(() => {});
     document.getElementById('card').showModal();
   } catch (e) { btn.textContent = 'Не получилось, попробуй ещё раз'; }
   btn.disabled = false;
@@ -240,9 +240,8 @@ function draw() {
   if (s.at === 'start') {
     app.innerHTML = `<section class="scene"><div class="fan" aria-hidden="true">${[16, 3, 12, 20].map((c, i) => `<span class="face" style="--r:${[-13, -4, 5, 14][i]}deg;--y:${[14, 0, 0, 16][i]}px">${cardArt(c)}</span>`).join('')}</div>
       <h1>Новогодняя колода чудес</h1><p>В колоде 21 принцесса и волшебница. Выбери три, которые тебе откликнутся: одна расскажет о твоём прошедшем годе, вторая принесёт подарок, третья заглянет в ${YEAR}-й.</p>
-      <form id="go" style="flex-direction:column;align-items:center;width:100%"><input id="name" maxlength="30" autocomplete="off" aria-label="Твоё имя" placeholder="Как тебя зовут?" value="${esc(s.name)}"><button class="btn">Перемешать колоду</button></form></section>`;
-    document.getElementById('go').onsubmit = e => { e.preventDefault(); s.name = document.getElementById('name').value.trim(); chime([523, 659, 784]); deal(); };
-    document.getElementById('name').oninput = e => s.name = e.target.value;
+      <form id="go" style="flex-direction:column;align-items:center;width:100%"><button class="btn">Перемешать колоду</button></form></section>`;
+    document.getElementById('go').onsubmit = e => { e.preventDefault(); chime([523, 659, 784]); deal(); };
   }
   if (s.at === 'pick') {
     app.innerHTML = `<section class="scene">${steps()}<h2>${S.title}</h2><p>${S.hint}</p><div class="three">${s.deal.map((c, i) => `<button class="pick" style="--i:${i}" data-c="${c}" >${face(c)}<b>${CARDS[c].n}</b></button>`).join('')}</div>${s.swapped ? '' : '<button class="btn alt" id="more" type="button">Показать другие карты</button><p class="note">Сменить карты можно один раз</p>'}</section>`;
